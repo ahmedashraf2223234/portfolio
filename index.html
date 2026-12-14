@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahmed Ashraf | أحمد أشرف</title>
+    <meta
+      name="description"
+      content="Ahmed Ashraf, student developer at Horus University: Python and web projects."
+    />
+    <meta name="theme-color" content="#09090d" />
+
+    <!-- Google Fonts: Cairo (Arabic), Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient Background Grid & Interactive Cursor Glow -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Skip Link for Accessibility -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#hero" class="brand" aria-label="Home">
+          <span class="brand-badge" id="brandInitials">AA</span>
+          <span class="brand-text" id="brandName">Ahmed Ashraf</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#about" class="nav-link" data-nav="about">نبذة عني</a>
+          <a href="#stack" class="nav-link" data-nav="stack">التقنيات</a>
+          <a href="#projects" class="nav-link" data-nav="projects">المشاريع</a>
+          <a href="#academic" class="nav-link" data-nav="academic">الأكاديمي</a>
+          <a href="#experience" class="nav-link" data-nav="experience">الخبرات</a>
+          <a href="#contact" class="nav-link" data-nav="contact">تواصل معي</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-pill cmd-trigger"
+            id="cmdTrigger"
+            aria-label="Open command palette"
+            title="Ctrl + K"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span class="cmd-hint-text" id="cmdHintText">أوامر سريعة</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="lang-toggle"
+            id="langToggle"
+            aria-label="Switch language"
+          >
+            <span class="lang-option" data-lang-opt="ar">AR</span>
+            <span class="lang-sep">/</span>
+            <span class="lang-option" data-lang-opt="en">EN</span>
+          </button>
+
+          <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark or light theme"
+          >
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="#about" class="mobile-nav-link" data-nav="about">نبذة عني</a>
+          <a href="#stack" class="mobile-nav-link" data-nav="stack">التقنيات</a>
+          <a href="#projects" class="mobile-nav-link" data-nav="projects">المشاريع</a>
+          <a href="#academic" class="mobile-nav-link" data-nav="academic">الأكاديمي</a>
+          <a href="#experience" class="mobile-nav-link" data-nav="experience">الخبرات</a>
+          <a href="#contact" class="mobile-nav-link" data-nav="contact">تواصل معي</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ================= HERO SECTION ================= -->
+      <section class="hero section" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <img class="hero-photo" src="assets/me.jpg" alt="Ahmed Ashraf · أحمد أشرف" width="720" height="900" />
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="heroAvailability">متاح لمشاريع العمل الحر والفرص بدوام كامل</span>
+            </div>
+
+            <p class="mono-kicker" id="heroRoleBadge">FULL-STACK DEVELOPER</p>
+
+            <h1 class="hero-title">
+              <span id="heroLine1" class="hero-line">أبني</span>
+              <span id="heroAccent" class="hero-accent">أنظمة ذكية</span>
+              <span id="heroLine2" class="hero-line">من الواجهة حتى السيرفر.</span>
+            </h1>
+
+            <p class="hero-subtitle" id="heroSubtitle"></p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-primary magnetic" id="ctaPrimary">
+                <span id="ctaPrimaryText">استعرض المشاريع</span>
+                <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-outline magnetic" id="ctaSecondary">
+                <span id="ctaSecondaryText">تواصل الآن</span>
+              </a>
+              <a href="#" class="btn btn-ghost" id="ctaResume" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="ctaResumeText">السيرة الذاتية</span>
+              </a>
+            </div>
+
+            <div class="hero-stats" id="heroStats"></div>
+          </div>
+
+          <!-- Interactive Full-Stack Terminal Widget -->
+          <div class="hero-terminal-wrap reveal">
+            <div class="terminal-card" id="terminalCard">
+              <div class="terminal-header">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-amber"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <span class="terminal-title" id="terminalTitle">interactive_shell.sh</span>
+                <span class="terminal-badge">LIVE</span>
+              </div>
+
+              <div class="terminal-body" id="terminalOutput" aria-live="polite"></div>
+
+              <div class="terminal-chips" aria-label="Quick terminal commands">
+                <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+                <button type="button" class="term-chip" data-cmd="stack">stack</button>
+                <button type="button" class="term-chip" data-cmd="projects">projects</button>
+                <button type="button" class="term-chip" data-cmd="hire">hire</button>
+                <button type="button" class="term-chip" data-cmd="clear">clear</button>
+              </div>
+
+              <form class="terminal-input-row" id="terminalForm">
+                <span class="prompt-symbol" aria-hidden="true">$</span>
+                <input
+                  type="text"
+                  id="terminalInput"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Terminal command input"
+                />
+                <button type="submit" class="term-run-btn" id="terminalRunBtn">Run</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KINETIC MARQUEE ================= -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <!-- ================= ABOUT & ARCHITECTURE ================= -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag" id="aboutTag">// 01. ABOUT</span>
+            <h2 class="section-title" id="aboutHeading"></h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-story card-surface reveal">
+              <h3 class="about-lead" id="aboutHeadline"></h3>
+              <div class="about-paragraphs" id="aboutParagraphs"></div>
+              <ul class="about-highlights" id="aboutHighlights"></ul>
+              <div class="location-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span id="profileLocation"></span>
+              </div>
+            </div>
+
+            <!-- Interactive Stack Blueprint Diagram -->
+            <div class="blueprint-card card-surface reveal">
+              <div class="blueprint-header">
+                <span class="mono-label" id="blueprintHeaderLabel">SYSTEM ARCHITECTURE // FULL-STACK FLOW</span>
+                <span class="status-tag" id="blueprintStatusTag">PRODUCTION READY</span>
+              </div>
+              <div class="blueprint-layers" id="blueprintLayers"></div>
+            </div>
+          </div>
+
+          <!-- Services / Capabilities -->
+          <div class="services-block">
+            <div class="subhead reveal">
+              <span class="section-tag" id="servicesTag"></span>
+              <h3 class="subsection-title" id="servicesHeading"></h3>
+            </div>
+            <div class="services-grid" id="servicesGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TECH STACK BENTO ================= -->
+      <section class="section" id="stack">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag" id="skillsTag">// 02. STACK</span>
+            <h2 class="section-title" id="skillsHeading"></h2>
+            <p class="section-subtitle" id="skillsSubheading"></p>
+          </div>
+
+          <div class="bento-grid" id="skillsBentoGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= FEATURED PROJECTS ================= -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag" id="projectsTag">// 03. PROJECTS</span>
+            <h2 class="section-title" id="projectsHeading"></h2>
+            <p class="section-subtitle" id="projectsSubheading"></p>
+          </div>
+
+          <div class="filter-bar reveal" id="projectFilters" role="tablist" aria-label="Filter projects by category"></div>
+
+          <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= ACADEMIC ================= -->
+      <section class="section" id="academic">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag" id="acadTag"></span>
+            <h2 class="section-title" id="acadHeading"></h2>
+          </div>
+          <div class="acad-block">
+            <h3 id="acadSchool"></h3>
+            <p id="acadSummary"></p>
+            <h4 id="acadCourseTitle"></h4>
+            <ul id="acadCourses"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPERIENCE TIMELINE ================= -->
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag" id="expTag">// 04. EXPERIENCE</span>
+            <h2 class="section-title" id="expHeading"></h2>
+          </div>
+
+          <div class="timeline" id="experienceTimeline"></div>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT SECTION ================= -->
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-banner reveal">
+            <div>
+              <span class="section-tag" id="contactTag">// 05. CONTACT</span>
+              <h2 class="section-title" id="contactHeading"></h2>
+              <p class="section-subtitle" id="contactSubheading"></p>
+            </div>
+            <div class="email-pill-box">
+              <span class="mono-email" id="contactEmailDisplay"></span>
+              <button type="button" class="btn btn-primary btn-sm" id="copyEmailBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copyEmailText">نسخ الإيميل</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-channels card-surface reveal">
+              <h3 class="channels-title" id="directTitle"></h3>
+              <div class="social-cards" id="socialCards"></div>
+            </div>
+
+            <form class="contact-form card-surface reveal" id="contactForm" novalidate>
+              <h3 class="channels-title" id="formTitle">أرسل رسالة</h3>
+              <div class="field-group">
+                <label for="formName" id="labelName">الاسم</label>
+                <input type="text" id="formName" name="name" required />
+              </div>
+
+              <div class="field-group">
+                <label for="formMessage" id="labelMessage">الرسالة</label>
+                <textarea id="formMessage" name="message" rows="5" required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary magnetic" id="formSubmitBtn">
+                  <span id="formSubmitText">إرسال الرسالة</span>
+                  <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </button>
+                <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+              </div>
+              <p class="form-note" id="formNote"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy" id="footerCopy"></p>
+        <p class="footer-tech" id="footerTech"></p>
+        <a href="#hero" class="back-top" id="backTopBtn">
+          <span id="backTopText">العودة للأعلى</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <!-- ================= PROJECT CASE STUDY MODAL ================= -->
+    <div class="modal-backdrop" id="projectModalBackdrop" hidden>
+      <div
+        class="modal-dialog"
+        id="projectModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- ================= COMMAND PALETTE MODAL (Ctrl+K) ================= -->
+    <div class="modal-backdrop" id="cmdModalBackdrop" hidden>
+      <div
+        class="cmd-dialog"
+        id="cmdDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cmdDialogTitle"
+      >
+        <div class="cmd-search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input type="text" id="cmdSearchInput" autocomplete="off" />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="cmd-title-bar" id="cmdDialogTitle">Command Palette</div>
+        <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+      </div>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
